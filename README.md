@@ -52,6 +52,10 @@ The default clock is 27 MHz (`CLK_HZ = 27000000`). Everything is derived from it
 * Stopwatch update: every 10 ms (`CLK_HZ / 100` cycles).
 * Button debounce: 20 ms.
 * Display scan: 6,000 digit selections per second (about 1,000 refreshes per second per digit).
+  
+### Buttons on the Tang Nano 9K
+
+The board's buttons are believed to read 0 when pressed, so `BTN_ACTIVE_LOW` defaults to 1 and the `.cst` uses pull-ups. This has not yet been tested on a physical board. The S1/S2 labels for pins 3 and 4 are also unconfirmed.
 
 To use another clock, change `CLK_HZ` in `stopwatch_top.v`.
 
