@@ -21,9 +21,10 @@ module tb_stopwatch;
     always #5000 clk = ~clk;
 
     // The complete stopwatch design being tested.
-    stopwatch_top #(
-        .CLK_HZ(CLK_HZ)
-    ) dut (
+   stopwatch_top #(
+    .CLK_HZ(CLK_HZ),
+    .BTN_ACTIVE_LOW(0)
+) dut (
         .clk(clk),
         .btn_start(btn_start),
         .btn_reset(btn_reset),
