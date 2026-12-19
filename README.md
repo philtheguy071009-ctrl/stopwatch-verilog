@@ -9,7 +9,7 @@ The design is split into small modules, each with one job. It targets the Tang N
 * Simulation-only verification so far (not yet tested on physical hardware).
 
 ## How this was made
-I used AI (Claude) to help generate the initial modular structure, refactor the code into readable beginner-friendly Verilog, and guide me through edge-case simulation debugging. I studied each module to understand how the timing, debouncing, and display multiplexing work, ran the simulations locally in Icarus Verilog and GTKWave, and verified the simultaneous button-press fix myself.
+The Verilog code written and testbenches were assisted using AI (Claude). I ran the simulations in Icarus Verilog and GTKWave, reproduced the bug, and applied the one-line fix myself.
 
 ## Features
 * **S1 (`btn_start`)** starts and stops the stopwatch.
@@ -102,9 +102,9 @@ The main test writes `stopwatch.vcd`, which opens the same way.
 
 ## Debugging log
 
-### Bug 1: Display stayed frozen after pressing both buttons together
+### Bug 1: Lap mode stuck on after pressing both buttons together
 * **Symptom:** After pressing S1 and S2 together while the stopwatch was running, it stopped, but the lap LED stayed on.
-* **How found:** With AI guidance on edge-case testing, I created a dedicated testbench (`tb_both_buttons.v`) that presses both buttons on the exact same clock cycle and ran it in Icarus Verilog and GTKWave.
+* **How found:** With AI guidance on edge-case testing, I used AI to assist me in writing a small testbench (`tb_both_buttons.v`) that presses both buttons in the same clock cycle. I ran it in Icarus Verilog, reproduced the failure, and viewed the waveform in GTKWave to create a before/after comparison of the waveforms.
 * **Cause:** When both buttons arrive in the same clock cycle, both `if` blocks in `stopwatch_core.v` execute. The start/stop block sets `lap <= 0`, then the S2 block sets `lap <= ~lap`, and the later assignment wins.
 * **Fix:** Changed line 113 in `stopwatch_core.v` from `if (reset_lap) begin` to `if (reset_lap && !start_stop) begin`, so start/stop takes priority and the simultaneous lap press is ignored.
 * **Verified:** The test fails before the fix (`FAIL: lap view stuck on after stop`) and passes after (`PASS: stopped and lap view is off`).
