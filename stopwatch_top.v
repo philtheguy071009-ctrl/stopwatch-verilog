@@ -8,7 +8,7 @@
 
 module stopwatch_top #(
     parameter integer CLK_HZ = 27000000,
-    parameter BTN_ACTIVE_LOW = 0,
+    parameter BTN_ACTIVE_LOW = 1,
     parameter SEG_ACTIVE_LOW = 0,
     parameter DIGIT_ACTIVE_LOW = 0
 )(
